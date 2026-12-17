@@ -1,0 +1,91 @@
+/* src/styles/tokens.css — starts as exactly the file in FRONTEND_STANDARDS.md (UI-5). */
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;                        /* turn off Tailwind's ready-made colours */
+}
+
+:root {
+  /* Level 1: palette. Copied from Psara, value for value. Used only in this file. */
+  --palette-white: #ffffff;
+  --palette-gray-50: #fafafa;
+  --palette-gray-100: #f4f4f5;
+  --palette-gray-200: #e4e4e7;
+  --palette-gray-300: #d4d4d8;
+  --palette-gray-500: #71717a;
+  --palette-gray-700: #3f3f46;
+  --palette-gray-800: #27272a;
+  --palette-black: #111111;
+
+  /* Level 2: purpose names, same meaning as in Psara. */
+  --primary: var(--palette-black);
+  --primary-hover: var(--palette-gray-800);
+  --on-primary: var(--palette-white);
+  --background: var(--palette-white);
+  --surface: var(--palette-white);
+  --surface-muted: var(--palette-gray-100);
+  --foreground: var(--palette-black);
+  --foreground-muted: var(--palette-gray-500);
+  --border: var(--palette-gray-200);
+  --focus: var(--palette-black);
+  --success: var(--palette-gray-800);
+  --on-success: var(--palette-white);
+  --warning: var(--palette-gray-200);
+  --on-warning: var(--palette-black);
+  --danger: var(--palette-black);
+  --on-danger: var(--palette-white);
+  --info: var(--palette-gray-100);
+  --on-info: var(--palette-black);
+
+  /* Added for this project. New purposes, no new colours. */
+  --border-strong: var(--palette-gray-500);  /* edge of inputs: gray-200 is too faint to find */
+  --chart-1: var(--palette-black);           /* the main series */
+  --chart-2: var(--palette-gray-500);        /* the comparison series */
+  --chart-context: var(--palette-gray-300);  /* background marks that always have a label */
+  --chart-grid: var(--palette-gray-200);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-info: var(--info);
+  --color-on-info: var(--on-info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-context: var(--chart-context);
+  --color-chart-grid: var(--chart-grid);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+@theme {
+  --radius-*: initial;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px 0 rgb(17 17 17 / 0.05);
+  --shadow-md: 0 4px 12px -2px rgb(17 17 17 / 0.08);
+
+  --z-index-header: 20;
+  --z-index-dropdown: 30;
+  --z-index-modal: 50;
+  --z-index-toast: 60;
+}

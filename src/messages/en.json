@@ -1,0 +1,413 @@
+{
+  "app": {
+    "name": "Nexus-Data-Platform",
+    "tagline": "Platform health and Gold data",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "label": "Sections",
+    "overview": "Overview",
+    "pipelines": "Pipelines",
+    "quality": "Quality",
+    "datasets": "Datasets",
+    "revenue": "Revenue",
+    "claims": "Claims",
+    "overdue": "Overdue",
+    "streaming": "Streaming",
+    "styleguide": "Styleguide"
+  },
+  "sampleData": {
+    "bar": "Sample data: the stand-in server answered, not the platform.",
+    "detail": "Every number on this page comes from mock-api/, which follows contracts/data-api-v1.yaml. It is not real platform data."
+  },
+  "freshness": {
+    "label": "Data as of {date}",
+    "published": "published {at}",
+    "neverPublished": "never published"
+  },
+  "stale": {
+    "title": "These numbers are older than usual",
+    "body": "The service answered with older data. The numbers are still shown, with the date they answer for.",
+    "reason": "The service said: {reason}"
+  },
+  "states": {
+    "loading": "Loading",
+    "emptyTitle": "Nothing to show yet",
+    "emptyBody": "There are no rows for this view. Try removing a filter, or come back after the next run.",
+    "errorTitle": "This part can't be shown",
+    "retry": "Try again"
+  },
+  "errors": {
+    "forbidden": "This key may not see this data.",
+    "notFound": "Not found: nothing here has the id {id}.",
+    "notFoundNoId": "Not found: nothing here has that id.",
+    "badRequest": "The filter {field} is not valid. Change it and try again.",
+    "badRequestNoField": "A filter is not valid. Change it and try again.",
+    "unavailable": "The data service can't answer right now. Try again in a moment.",
+    "network": "The site could not reach the data service. Check that it is running, then try again.",
+    "unknown": "The data service answered with something this site does not understand. Try again.",
+    "nextStepLog": "Details were written to the server log.",
+    "nextStepService": "The data service is the only place these numbers come from."
+  },
+  "status": {
+    "running": "Running",
+    "committed": "Committed",
+    "failed": "Failed",
+    "blocked": "Blocked",
+    "published": "Published",
+    "never": "No run yet",
+    "stale": "Stale",
+    "fresh": "Fresh",
+    "warning": "Warnings",
+    "passed": "Passed",
+    "healthy": "Healthy",
+    "degraded": "Degraded",
+    "down": "Down",
+    "error": "Error",
+    "warn": "Warning",
+    "quarantineOpen": "Open",
+    "quarantineFixed": "Fixed at source",
+    "quarantineAccepted": "Accepted",
+    "quarantineIgnored": "Ignored"
+  },
+  "table": {
+    "empty": "No rows match these filters.",
+    "sortedAsc": "sorted ascending",
+    "sortedDesc": "sorted descending",
+    "sortBy": "Sort by {column}",
+    "total": "{count} rows",
+    "viewAsTable": "View as table",
+    "viewAsChart": "View as chart"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {totalPages}",
+    "range": "Rows {from}–{to} of {total}"
+  },
+  "chart": {
+    "noData": "No data for this chart yet.",
+    "tableCaption": "The same values as a table",
+    "tooltipHint": "Hover or tab to a mark for its exact value.",
+    "xColumn": "Period"
+  },
+  "numbers": {
+    "reason": {
+      "missing": "The platform sent no value for this.",
+      "notEarned": "No premium was earned in this period, so there is no loss ratio.",
+      "notEarnedFor": "No {policyType} premium was earned in this period, so there is no loss ratio.",
+      "notDecided": "No claim in this group has been decided yet, so there is no approval rate.",
+      "notClosed": "No claim in this group has closed yet, so there is no processing time."
+    },
+    "noValue": "No value"
+  },
+  "metrics": {
+    "grossRevenue": {
+      "label": "Gross revenue",
+      "definition": "All the money received in the month: the sum of amount of payments whose status is COMPLETED or REFUNDED, counted in the UTC month of payment_date."
+    },
+    "refunds": {
+      "label": "Refunds",
+      "definition": "The part of gross revenue that was later refunded. A refund counts in the month its payment was received, because the source records no refund time."
+    },
+    "netRevenue": {
+      "label": "Net revenue",
+      "definition": "gross_revenue minus refunds: the money received in the month and kept."
+    },
+    "claimCount": {
+      "label": "Claims filed",
+      "definition": "Claims filed in the filing month of filed_at, counted per policy type and claim type."
+    },
+    "approvalRate": {
+      "label": "Approval rate",
+      "definition": "(APPROVED + PAID) divided by (APPROVED + PAID + REJECTED), by current status. No value when nothing is decided yet."
+    },
+    "avgProcessingDays": {
+      "label": "Average processing time",
+      "definition": "The mean of closed_at minus filed_at, in days, over closed claims. closed_at is the first APPROVED, REJECTED or PAID event."
+    },
+    "p50ProcessingDays": {
+      "label": "Median processing time",
+      "definition": "The median of closed_at minus filed_at, interpolated between ranks."
+    },
+    "p90ProcessingDays": {
+      "label": "90th percentile processing time",
+      "definition": "The 90th percentile of closed_at minus filed_at: nine claims in ten close faster than this."
+    },
+    "openClaims": {
+      "label": "Open claims",
+      "definition": "Claims with no closed_at yet: never approved, rejected or paid."
+    },
+    "overdueAmount": {
+      "label": "Overdue amount",
+      "definition": "The amount of payments that are PENDING or FAILED and whose due_date is before the as-of date."
+    },
+    "daysOverdue": {
+      "label": "Days overdue",
+      "definition": "as_of_date minus due_date, in days. One or more."
+    },
+    "agingBucket": {
+      "label": "Aging bucket",
+      "definition": "How long a payment has been overdue: 1-30, 31-60, 61-90 or 90+ days."
+    },
+    "activeCustomers": {
+      "label": "Active customers",
+      "definition": "Customers with at least one policy that is ACTIVE on the as-of date, with start_date on or before it and end_date on or after it."
+    },
+    "outstandingAmount": {
+      "label": "Outstanding amount",
+      "definition": "The sum of the customer's PENDING and FAILED payments: billed and not paid."
+    },
+    "lossRatio": {
+      "label": "Loss ratio",
+      "definition": "claims_paid divided by premium_earned for the month. No value when nothing was earned."
+    }
+  },
+  "overview": {
+    "title": "Overview",
+    "question": "Is everything healthy and fresh?",
+    "runsTitle": "Runs in the last 24 hours",
+    "runsTotal": "Runs",
+    "runsCommitted": "Committed",
+    "runsFailed": "Failed",
+    "runsRunning": "Running",
+    "lastFailure": "Last failure",
+    "goldTitle": "Gold publish",
+    "goldDatasets": "Datasets published",
+    "datasetsTitle": "Gold datasets",
+    "datasetsFresh": "Fresh",
+    "datasetsStale": "Stale",
+    "datasetsNever": "Never published",
+    "streamsTitle": "Streams",
+    "streamsHealthy": "Healthy",
+    "streamsDegraded": "Degraded",
+    "streamsDown": "Down",
+    "quarantineTitle": "Quarantine",
+    "quarantineOpen": "Records open",
+    "detailNote": "Each figure is one answer from the Data API. The pages that explain them are built one at a time: Pipelines next, then Quality, Datasets, Revenue, Claims, Overdue and Customer."
+  },
+  "pipelines": {
+    "title": "Pipelines",
+    "question": "What ran, what failed, and why?",
+    "filters": {
+      "kind": "Kind",
+      "allKinds": "All kinds",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "source": "Source system",
+      "allSources": "All sources",
+      "entity": "Entity",
+      "allEntities": "All entities",
+      "sort": "Sort",
+      "clear": "Clear filters"
+    },
+    "columns": {
+      "runId": "Run id",
+      "kind": "Kind",
+      "status": "Status",
+      "source": "Source",
+      "entity": "Entity",
+      "started": "Started",
+      "duration": "Duration",
+      "rows": "Rows"
+    },
+    "empty": "No runs match these filters.",
+    "detail": {
+      "title": "Run {id}",
+      "question": "What happened in this run, and why did it fail?",
+      "summary": "Summary",
+      "dq": "Data quality results",
+      "error": "Failure",
+      "notFound": "No run has the id {id}.",
+      "fields": {
+        "kind": "Kind",
+        "status": "Status",
+        "sourceSystem": "Source system",
+        "entity": "Entity",
+        "startedAt": "Started at",
+        "finishedAt": "Finished at",
+        "attempt": "Attempt",
+        "rowCount": "Row count",
+        "bytes": "Bytes",
+        "files": "Files",
+        "rowsUpserted": "Rows upserted",
+        "rowsQuarantined": "Rows quarantined",
+        "rowsDropped": "Rows dropped",
+        "contractVersion": "Contract version",
+        "cursor": "Cursor",
+        "pipelineRunId": "Pipeline run id",
+        "window": "Window"
+      }
+    }
+  },
+  "quality": {
+    "title": "Quality",
+    "question": "Which rules fail, and how many records are in quarantine?",
+    "columns": {
+      "ruleId": "Rule",
+      "entity": "Entity",
+      "source": "Source",
+      "severity": "Severity",
+      "check": "Check",
+      "passed": "Passed",
+      "failed": "Failed",
+      "rate": "Failure rate"
+    },
+    "gate": "DQ gate",
+    "threshold": "Threshold",
+    "blocked": "Blocked",
+    "quarantine": "Quarantine",
+    "open": "Open records"
+  },
+  "datasets": {
+    "title": "Datasets",
+    "question": "What data exists, how fresh is it, and what does it mean?",
+    "columns": {
+      "name": "Dataset",
+      "status": "Status",
+      "version": "Version",
+      "owner": "Owner",
+      "grain": "Grain",
+      "rows": "Rows",
+      "freshness": "Freshness"
+    },
+    "detail": {
+      "title": "Dataset {name}",
+      "question": "What does this dataset mean, column by column?",
+      "columnsTitle": "Columns",
+      "inputs": "Inputs",
+      "keyColumns": "Key columns",
+      "partitioning": "Partitioning",
+      "exclusions": "Excluded records",
+      "fields": {
+        "status": "Status",
+        "version": "Version",
+        "owner": "Owner",
+        "grain": "Grain",
+        "refresh": "Refresh",
+        "rows": "Rows",
+        "qualifiedName": "Qualified name",
+        "question": "Question"
+      },
+      "colName": "Column",
+      "colType": "Type",
+      "colDescription": "Description",
+      "colNullable": "Nullable",
+      "colUnit": "Unit"
+    }
+  },
+  "revenue": {
+    "title": "Revenue",
+    "question": "How much money did we receive each month?",
+    "filters": {
+      "policyType": "Policy type",
+      "allTypes": "All types",
+      "from": "From month",
+      "to": "To month"
+    },
+    "columns": {
+      "month": "Month",
+      "policyType": "Policy type"
+    },
+    "totals": "Totals for the period",
+    "gross": "Gross revenue",
+    "refunds": "Refunds",
+    "net": "Net revenue",
+    "payments": "Payments",
+    "months": "Months",
+    "exclusions": "Excluded records"
+  },
+  "claims": {
+    "title": "Claims",
+    "question": "Which insurance gets the most claims, and how long do they take?",
+    "filters": {
+      "policyType": "Policy type",
+      "allTypes": "All types",
+      "month": "Filing month"
+    },
+    "totals": "All types together",
+    "byType": "By policy type",
+    "claimCount": "Claims filed",
+    "claimed": "Total claimed",
+    "approved": "Total approved",
+    "approvalRate": "Approval rate",
+    "avgDays": "Average processing time",
+    "p50": "Median processing time",
+    "p90": "90th percentile",
+    "open": "Open claims",
+    "exclusions": "Excluded records"
+  },
+  "overdue": {
+    "title": "Overdue",
+    "question": "Which payments are overdue, and for how long?",
+    "filters": {
+      "bucket": "Aging bucket",
+      "allBuckets": "All buckets",
+      "policyType": "Policy type",
+      "allTypes": "All types",
+      "sort": "Sort"
+    },
+    "asOf": "As of",
+    "totals": "Day's totals",
+    "paymentCount": "Overdue payments",
+    "amount": "Overdue amount",
+    "buckets": "By aging bucket",
+    "columns": {
+      "paymentId": "Payment id",
+      "customer": "Customer id",
+      "policy": "Policy id",
+      "amount": "Amount",
+      "days": "Days overdue",
+      "bucket": "Bucket"
+    }
+  },
+  "customers": {
+    "title": "Customer {id}",
+    "question": "Where does this customer stand?",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "country": "Country",
+      "region": "Region",
+      "activePolicies": "Active policies",
+      "annualPremium": "Annual premium",
+      "lifetimePaid": "Lifetime paid",
+      "outstanding": "Outstanding",
+      "overdue": "Overdue",
+      "claims": "Claims filed",
+      "totalClaimed": "Total claimed",
+      "active": "Active customer",
+      "lastPayment": "Last payment"
+    }
+  },
+  "streaming": {
+    "title": "Streaming",
+    "question": "Are the streams behind the batch pipelines healthy?"
+  },
+  "styleguide": {
+    "title": "Styleguide",
+    "question": "How does each basic element look and behave?",
+    "intro": "Every component in components/ui and components/charts, with all of its variants. Development only.",
+    "sections": {
+      "colours": "Colour by purpose",
+      "text": "Text",
+      "buttons": "Buttons",
+      "forms": "Inputs, selects and date range",
+      "status": "Status badges",
+      "numbers": "Numbers, money and time",
+      "cards": "Cards",
+      "tables": "Table and pagination",
+      "states": "The five loading cases",
+      "dialogs": "Dialog, tabs and tooltip",
+      "charts": "Charts",
+      "icons": "Icons"
+    },
+    "coloursIntro": "Level 2 purpose names only. The palette behind them is used in tokens.css and nowhere else.",
+    "statusIntro": "Status is shown by shape, icon and word. The filled danger box is kept for problems.",
+    "numbersIntro": "Null is not zero: a missing value shows a dash and says why in its tooltip.",
+    "statesIntro": "Loading, empty, error, stale and success, as every part that loads data shows them.",
+    "chartsIntro": "Lines and bars only, at most two series, one scale, a label on every series, and the same values as a table.",
+    "notFound": "The styleguide is built in development only."
+  }
+}

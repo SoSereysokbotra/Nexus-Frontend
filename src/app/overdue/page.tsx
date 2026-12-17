@@ -47,6 +47,7 @@ export default async function OverduePage({ searchParams }: { readonly searchPar
     { key: 'paymentId', header: t('overdue.columns.paymentId'), align: 'right', render: (row) => row.paymentId },
     { key: 'customer', header: t('overdue.columns.customer'), align: 'right', render: (row) => row.customerId },
     { key: 'policy', header: t('overdue.columns.policy'), align: 'right', render: (row) => row.policyId },
+    { key: 'policyType', header: t('overdue.columns.policyType'), render: (row) => row.policyType ?? '–' },
     { key: 'amount', header: t('overdue.columns.amount'), align: 'right', render: (row) => <Money amount={row.amount.amount} currency={row.amount.currency} /> },
     { key: 'days', header: t('overdue.columns.days'), align: 'right', render: (row) => row.daysOverdue },
     { key: 'bucket', header: t('overdue.columns.bucket'), render: (row) => row.agingBucket },

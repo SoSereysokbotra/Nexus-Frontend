@@ -357,6 +357,7 @@
       "paymentId": "Payment id",
       "customer": "Customer id",
       "policy": "Policy id",
+      "policyType": "Policy type",
       "amount": "Amount",
       "days": "Days overdue",
       "bucket": "Bucket"

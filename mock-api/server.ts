@@ -228,6 +228,7 @@ function delinquencyAnswer(query: URLSearchParams): Answer {
 
   let rows: DelinquencyRow[] = allDelinquencyRows();
   if (bucket !== null) rows = rows.filter((row) => row.agingBucket === (bucket as AgingBucket));
+  if (policyType !== null) rows = rows.filter((row) => row.policyType === policyType);
 
   const sortKey = (row: DelinquencyRow): string =>
     sortField === 'amount' ? String(row.amount.amount ?? '0').padStart(20, '0') : String(row.daysOverdue).padStart(6, '0');

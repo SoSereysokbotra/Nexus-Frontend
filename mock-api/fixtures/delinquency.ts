@@ -11,7 +11,7 @@ import type {
   DelinquencyRow,
   DelinquencyTotals,
 } from '../../src/lib/api/types';
-import { AGING_BUCKETS } from '../../src/lib/api/enums';
+import { AGING_BUCKETS, POLICY_TYPES } from '../../src/lib/api/enums';
 import { sampleFreshness, usdFrom } from './freshness';
 import { intBetween, seeded } from './random';
 
@@ -59,6 +59,7 @@ export function allDelinquencyRows(): DelinquencyRow[] {
         amount: usdFrom(intBetween(next, 4_000, 68_000) / 100),
         daysOverdue,
         agingBucket: bucketOf(daysOverdue),
+        policyType: POLICY_TYPES[intBetween(next, 0, POLICY_TYPES.length - 1)] ?? null,
       });
     }
   }

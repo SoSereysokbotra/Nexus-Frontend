@@ -261,6 +261,7 @@ export interface components {
              * @description A stable problem type URI.
              * @example about:blank
              * @example https://nexus/problems/bad-filter
+             * @example https://nexus/problems/unavailable
              */
             type: string;
             title: string;
@@ -332,8 +333,18 @@ export interface components {
         QuarantineStatus: "OPEN" | "FIXED_AT_SOURCE" | "ACCEPTED" | "IGNORED";
         /** @enum {string} */
         PolicyType: "AUTO" | "HOME" | "HEALTH" | "LIFE" | "TRAVEL";
-        /** @enum {string} */
-        ClaimType: "COLLISION" | "THEFT" | "FIRE" | "WATER_DAMAGE" | "LIABILITY" | "MEDICAL" | "DEATH" | "TRAVEL_DELAY" | "OTHER";
+        /**
+         * @description Changed in 1.1.0 from a closed list. The Claims service's own code, which it does not
+         *     restrict to a list (`contracts/claims/claims-service-v1.yaml`, same pattern), so a page
+         *     must show an unknown code as it is rather than reject it.
+         * @example COLLISION
+         * @example GLASS
+         * @example THEFT
+         * @example HOSPITALIZATION
+         * @example CRITICAL_ILLNESS
+         * @example TRIP_CANCELLATION
+         */
+        ClaimType: string;
         /**
          * @description Days overdue (§7.4.1).
          * @enum {string}
@@ -545,6 +556,11 @@ export interface components {
             question: string;
             /** @description As §7.4 defines it; a breaking change is a new version, not an edit. */
             datasetVersion: number;
+            /**
+             * @description Added in 1.1.0. For an old version kept for existing readers, the dataset to read
+             *     instead (`monthly_revenue_v2` for `monthly_revenue`); null for a current dataset.
+             */
+            supersededBy?: string | null;
             owner: string;
             grain: string;
             refresh: string;
@@ -657,6 +673,11 @@ export interface components {
             amount: components["schemas"]["Money"];
             daysOverdue: number;
             agingBucket: components["schemas"]["AgingBucket"];
+            /**
+             * @description Added in 1.1.0. The paid policy's type. Null on snapshot days published before the
+             *     column existed (M6).
+             */
+            policyType?: components["schemas"]["PolicyType"] | null;
         };
         DelinquencyBucketTotal: {
             bucket: components["schemas"]["AgingBucket"];
@@ -691,6 +712,12 @@ export interface components {
             fullName: string;
             /** @description The first character, `***@` and the domain (`d***@yahoo.com`). Null when the customer has no email. */
             emailMasked: string | null;
+            /**
+             * @description Added in 1.1.0. The unmasked address, read from Silver (spec §7.6). Sent only to a
+             *     `support_agent` key, and every such read is audit-logged; for any other key the field
+             *     is absent. Null when the customer has no email.
+             */
+            email?: string | null;
             countryCode: string;
             region?: string | null;
             activePolicyCount: number;

@@ -3,10 +3,12 @@
  *
  * The `satisfies` on each line ties the list to the generated type: a value the contract does
  * not have fails the build, and one the contract adds is caught by `tests/enums.test.ts`.
+ *
+ * `ClaimType` has no list here: since contract 1.1.0 it is an open code (a pattern, not an
+ * enum), so a page shows a code it does not know as it is.
  */
 import type {
   AgingBucket,
-  ClaimType,
   DatasetStatus,
   PolicyType,
   RunKind,
@@ -21,17 +23,6 @@ export const RUN_KINDS = ['BRONZE_BATCH', 'SILVER'] as const satisfies readonly 
 export const RUN_STATUSES = ['RUNNING', 'COMMITTED', 'FAILED'] as const satisfies readonly RunStatus[];
 export const SEVERITIES = ['error', 'warn'] as const satisfies readonly Severity[];
 export const POLICY_TYPES = ['AUTO', 'HOME', 'HEALTH', 'LIFE', 'TRAVEL'] as const satisfies readonly PolicyType[];
-export const CLAIM_TYPES = [
-  'COLLISION',
-  'THEFT',
-  'FIRE',
-  'WATER_DAMAGE',
-  'LIABILITY',
-  'MEDICAL',
-  'DEATH',
-  'TRAVEL_DELAY',
-  'OTHER',
-] as const satisfies readonly ClaimType[];
 export const AGING_BUCKETS = ['1-30', '31-60', '61-90', '90+'] as const satisfies readonly AgingBucket[];
 export const STREAM_STATUSES = ['HEALTHY', 'DEGRADED', 'DOWN'] as const satisfies readonly StreamStatus[];
 export const DATASET_STATUSES = ['FRESH', 'STALE', 'NEVER_PUBLISHED'] as const satisfies readonly DatasetStatus[];

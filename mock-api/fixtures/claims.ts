@@ -17,13 +17,16 @@ import { sampleFreshness, usdFrom } from './freshness';
 import { REVENUE_MONTHS } from './revenue';
 import { seeded } from './random';
 
-/** The claim types each kind of insurance actually sees in the sample. */
+/**
+ * The claim types each kind of insurance sees, as the platform's generator makes them
+ * (`generator/profiles/default.yaml` in the backend). Claim types are an open list (contract 1.1.0).
+ */
 const CLAIM_TYPES_BY_POLICY: Readonly<Record<PolicyType, readonly ClaimType[]>> = {
-  AUTO: ['COLLISION', 'THEFT', 'LIABILITY'],
-  HOME: ['FIRE', 'THEFT', 'WATER_DAMAGE'],
-  HEALTH: ['MEDICAL'],
-  LIFE: ['DEATH'],
-  TRAVEL: ['TRAVEL_DELAY', 'MEDICAL', 'THEFT'],
+  AUTO: ['COLLISION', 'THEFT', 'GLASS'],
+  HOME: ['FIRE', 'WATER_DAMAGE', 'THEFT'],
+  HEALTH: ['HOSPITALIZATION', 'OUTPATIENT'],
+  LIFE: ['DEATH', 'CRITICAL_ILLNESS'],
+  TRAVEL: ['TRIP_CANCELLATION', 'MEDICAL_ABROAD', 'LOST_BAGGAGE'],
 };
 
 const CLAIM_COUNT_BY_POLICY: Readonly<Record<PolicyType, number>> = {

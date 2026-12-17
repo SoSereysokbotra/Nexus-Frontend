@@ -28,9 +28,14 @@ export default async function DatasetsPage() {
       header: t('datasets.columns.name'),
       width: 'wide',
       render: (row) => (
-        <Link href={`/datasets/${encodeURIComponent(row.name)}`} className="text-foreground underline-offset-2 hover:underline">
-          {row.name}
-        </Link>
+        <>
+          <Link href={`/datasets/${encodeURIComponent(row.name)}`} className="text-foreground underline-offset-2 hover:underline">
+            {row.name}
+          </Link>
+          {row.supersededBy == null ? null : (
+            <p className="text-sm text-foreground-muted">{t('datasets.supersededBy', { name: row.supersededBy })}</p>
+          )}
+        </>
       ),
     },
     { key: 'status', header: t('datasets.columns.status'), render: (row) => <StatusBadge appearance={datasetStatusMap[row.status]} /> },

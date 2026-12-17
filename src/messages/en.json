@@ -272,6 +272,7 @@
       "rows": "Rows",
       "freshness": "Freshness"
     },
+    "supersededBy": "Old version. Read {name} instead.",
     "detail": {
       "title": "Dataset {name}",
       "question": "What does this dataset mean, column by column?",
